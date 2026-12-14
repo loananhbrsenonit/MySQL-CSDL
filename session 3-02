@@ -1,0 +1,102 @@
+-- xác định thực thể
+books          quản lý sách
+readers        quản lý độc giả
+borrowings     quản lý thông tin mượn sách
+-- bảng books
+book_id   int
+title     varchar(255)
+author    varchar(100)
+book_id là primary key
+-- bảng readers
+reader_id   int
+full_name   varchar(255)
+phone       varchar(20)
+reader_id là primary key 
+-- bảng borrowings
+borrowing_id  int
+book_id       int
+reader_id     int
+borrow_date   date
+return_date   date
+trong đó:
+borrowing_id : primary key
+book_id : foreign key tham chiếu đến bảng books
+reader_id : foreign key tham chiếu đến bảng readers
+borrow_date: ngày mượn
+return_date: ngày trả
+create database library_management;
+use library_management;
+-- tao bảng books
+create table books (
+book_id int auto_increment,
+title varchar (255),
+author varchar(100),
+primary key (book_id)
+);
+-- tạo bảng readers
+create table readers (
+reader_id int auto_increment,
+full_name varchar(255),
+phone varchar(20),
+primary key (reader_id)
+);
+-- tạo bảng borrowings
+create table borrowings (
+borrowing_id int auto_increment,
+book_id int,
+reader_id int,
+borrow_date date,
+return_date date,
+primary key (borrowing_id),
+foreign key (book_id) references books(book_id),
+foreign key (reader_id) references readers(reader_id)
+);
+-- sử dụng alter table
+alter table borrowings
+modify borrow_date date not null;
+-- Kiểm tra bảng
+show tables;
+-- kiểm tra cấu trúc 
+describe books;
+describe readers;
+describe borrowings;
+-- thêm sách
+insert into books (title, author)
+values
+('clean code', 'robert martin'),
+('database systems', 'thomas connolly'),
+('python basics', 'john smith');
+-- thêm độc giả
+insert into readers (full_name, phone)
+values
+('Nguyen Van A', '0901234567'),
+('Tran Thi B', '0914526789');
+-- thêm lượt mượn
+insert into borrowings
+(book_id, reader_id, borrow_date, return_date)
+values
+(1,1, '2026-12-14', '2016-12-20'),
+(2,1, '2026-12-14', null),
+(3,1, '2026-12-14', '2026-12-25');
+
+select*from books;
+select*from readers;
+select*from borrowings;
+
+--- join 3 bảng để lấy thông tin độc giả và sách đã mượn
+select 
+readers.full_name,
+books.title,
+borrowings.borrow_date,
+borrowings.return_date
+from borrowings
+join readers
+    on borrowings.reader_id = readers.reader_id
+join books
+    on borrowings.book_id = books.book_id;
+
+
+
+
+
+
