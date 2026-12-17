@@ -1,0 +1,32 @@
+-- TẠO VIEW v_student_basic
+SHOW databases;
+
+show tables;
+describe students;
+create view v_student_basic AS
+select 
+student_id,
+full_name,
+class_id
+from students;
+
+select*from v_student_basic;
+
+show full tables
+where table_type = 'view';
+
+show full tables;
+show create view v_student_basic;
+
+
+
+
+
+
+
+
+
+
+
+
+
